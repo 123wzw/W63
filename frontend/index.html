@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="基于WebGPU和CuPy的实时SPH流体模拟系统">
+    <title>SPH流体模拟 - WebGPU + CuPy</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>SPH流体模拟</h1>
+            <p class="subtitle">WebGPU实时渲染 · CuPy GPU加速计算 · WebSocket数据传输</p>
+        </header>
+
+        <div class="main-content">
+            <div class="canvas-container">
+                <canvas id="webgpu-canvas"></canvas>
+                <div class="canvas-overlay">
+                    <div class="info-panel">
+                        <div class="info-row">
+                            <span class="label">状态:</span>
+                            <span id="status" class="status disconnected">未连接</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">FPS:</span>
+                            <span id="fps" class="value">0</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">粒子数:</span>
+                            <span id="particles" class="value">0</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">模拟耗时:</span>
+                            <span id="sim-time" class="value">0.0</span>
+                            <span class="unit">ms</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="control-panel">
+                <h2>控制面板</h2>
+
+                <div class="control-group">
+                    <h3>连接</h3>
+                    <div class="button-group">
+                        <button id="connect-btn" class="btn btn-primary">连接服务器</button>
+                        <button id="disconnect-btn" class="btn btn-secondary" disabled>断开连接</button>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <h3>模拟控制</h3>
+                    <div class="input-group">
+                        <label for="particle-count">粒子数量:</label>
+                        <input type="number" id="particle-count" value="1000" min="100" max="10000" step="100">
+                    </div>
+                    <div class="button-group">
+                        <button id="pause-btn" class="btn btn-warning" disabled>暂停</button>
+                        <button id="reset-btn" class="btn btn-danger" disabled>重置</button>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <h3>物理参数</h3>
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <label for="viscosity-slider">粘度系数 (μ):</label>
+                            <span id="viscosity-value" class="slider-value">1.00</span>
+                        </div>
+                        <input type="range" id="viscosity-slider" class="param-slider" min="0" max="10" step="0.1" value="1.0" disabled>
+                        <div class="slider-labels">
+                            <span>低 (水)</span>
+                            <span>高 (蜂蜜)</span>
+                        </div>
+                    </div>
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <label for="pressure-slider">压力系数 (k):</label>
+                            <span id="pressure-value" class="slider-value">1000</span>
+                        </div>
+                        <input type="range" id="pressure-slider" class="param-slider" min="100" max="5000" step="100" value="1000" disabled>
+                        <div class="slider-labels">
+                            <span>可压缩</span>
+                            <span>不可压缩</span>
+                        </div>
+                    </div>
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <label for="gravity-slider">重力加速度:</label>
+                            <span id="gravity-value" class="slider-value">9.80</span>
+                        </div>
+                        <input type="range" id="gravity-slider" class="param-slider" min="0" max="20" step="0.1" value="9.8" disabled>
+                        <div class="slider-labels">
+                            <span>零重力</span>
+                            <span>强重力</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <h3>操作说明</h3>
+                    <ul class="instructions">
+                        <li>🖱️ 拖拽旋转视角</li>
+                        <li>🔄 滚轮缩放</li>
+                        <li>📡 点击"连接服务器"开始</li>
+                        <li>⚙️ 调整粒子数量后点击"重置"</li>
+                    </ul>
+                </div>
+
+                <div class="control-group">
+                    <h3>技术栈</h3>
+                    <div class="tech-stack">
+                        <span class="tech-badge">Python 3.10+</span>
+                        <span class="tech-badge">CuPy</span>
+                        <span class="tech-badge">WebSocket</span>
+                        <span class="tech-badge">WebGPU</span>
+                        <span class="tech-badge">WGSL</span>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <footer class="footer">
+            <p>SPH (Smoothed Particle Hydrodynamics) 流体模拟系统 | 后端CuPy加速 · 前端WebGPU渲染</p>
+        </footer>
+    </div>
+
+    <script src="js/webgpu_renderer.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
